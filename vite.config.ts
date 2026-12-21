@@ -12,17 +12,22 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
+        useCredentials: true,
         manifest: {
           id: '/',
           name: 'মহাকাশ দৃষ্টি — Satellite World Map',
           short_name: 'মহাকাশ',
           description: 'Interactive 3D satellite world map showing live moving aircraft, orbiting satellites, weather radar, earthquakes, and stationary global ports.',
+          lang: 'bn',
+          dir: 'ltr',
           theme_color: '#07090E',
           background_color: '#07090E',
           display: 'standalone',
+          orientation: 'any',
           start_url: '/',
           scope: '/',
+          prefer_related_applications: false,
+          categories: ['navigation', 'utilities', 'education'],
           icons: [
             {
               src: '/pwa-192x192.png',
@@ -45,7 +50,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,mjs,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,mjs,woff,woff2,webmanifest}'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           navigateFallbackDenylist: [/^\/api\//],
           runtimeCaching: [
@@ -71,7 +76,7 @@ export default defineConfig(() => {
         },
         devOptions: {
           enabled: true,
-          type: 'module',
+          type: 'classic',
         },
       }),
       // Copies src/assets into dist/ so root-relative URLs like

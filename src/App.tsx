@@ -8,6 +8,7 @@ import { BottomHud } from './components/BottomHud';
 import { ControlPanel } from './components/ControlPanel';
 import { EntityInspector } from './components/EntityInspector';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { type CameraTarget, SatelliteMap } from './components/SatelliteMap';
 import { TopBar } from './components/TopBar';
 import { STATIONARY_HUBS } from './data/ports';
@@ -501,6 +502,8 @@ export default function App() {
           followLabel={followLabel}
           onStopFollow={() => setFollowTargetId(null)}
         />
+
+        <PWAInstallButton lang={lang} variant="floating" />
       </main>
       <OfflineIndicator lang={lang} />
     </div>
