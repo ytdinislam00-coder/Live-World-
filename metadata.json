@@ -1,0 +1,6 @@
+{
+  "name": "মহাকাশ দৃষ্টি — Satellite World Map",
+  "description": "Interactive 3D satellite world map showing live moving aircraft, orbiting satellites, weather radar, earthquakes, and stationary global ports and landmarks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
